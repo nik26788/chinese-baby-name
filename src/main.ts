@@ -39,8 +39,8 @@ export class BabyName {
   private constructor(config: GeneratorConfig) {
     this.config = {
       dislikeWords: [],
-      minStrokeCount: DEFAULT_MIN_STROKE_COUNT, 
-      maxStrokeCount: DEFAULT_MAX_STROKE_COUNT, 
+      minStrokeCount: DEFAULT_MIN_STROKE_COUNT,
+      maxStrokeCount: DEFAULT_MAX_STROKE_COUNT,
       allowGeneral: DEFAULT_ALLOW_GENERAL,
       count: DEFAULT_GENERATOR_NAMES_COUNT,
       singleNameWeight: DEFAULT_SINGLE_NAME_WEIGHT,

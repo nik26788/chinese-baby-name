@@ -1,11 +1,11 @@
-import { isChinese } from '../utils/isChinese';
-import { PoetryType } from '../enums/PoetryType';
-import { Name, NameObject } from './name';
-import { Database, DatabaseStorages, PoetCounter } from './database';
-import { getStrokeNumber } from '../stroke/stroke';
-import { numSequenceRandoms } from '../utils/numSequenceRandoms';
-import { Gender } from '../enums/Gender';
 import { shuffle } from 'src/utils/shuffle';
+import { Gender } from '../enums/Gender';
+import { PoetryType } from '../enums/PoetryType';
+import { getStrokeNumber } from '../stroke/stroke';
+import { isChinese } from '../utils/isChinese';
+import { numSequenceRandoms } from '../utils/numSequenceRandoms';
+import { Database, DatabaseStorages, PoetCounter } from './database';
+import { Name, NameObject } from './name';
 import { ChuciData, LunyuData, PoetAndCiData } from './types';
 
 interface GeneratorConfig {
@@ -36,7 +36,7 @@ export class NameGenerator {
 
   public static batch(config: GeneratorConfig, count?: number) {
     const instance = new NameGenerator(config, count);
-    return instance.batch();
+    return instance.oldBatch();
   }
 
   private constructor(config: GeneratorConfig, count?: number) {
