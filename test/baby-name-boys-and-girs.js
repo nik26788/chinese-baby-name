@@ -3,15 +3,16 @@ const fs = require('fs');
 const { BabyName, Gender, PoetryType } = require('../lib/index.js');
 
 function createNames(gender) {
+  const surname= '王'
   const names = BabyName.generate({
     source: [PoetryType.SHI_JING, PoetryType.CHU_CI, PoetryType.LUN_YU ,PoetryType.SONG_CI, PoetryType.TANG_SHI, PoetryType.SONG_SHI],
-    surname: '王',
-    count: 10000,
+    surname,
+    count: 1,
     allowGeneral: false,
-    singleNameWeight: 50,
+    singleNameWeight: 10,
     gender,
   });
-  return names;
+  return names.map(item => ({...item, name: `${surname}${item.name}`}));
 }
 
 function writeNames(resourcePath, data) {
@@ -27,18 +28,14 @@ function writeNames(resourcePath, data) {
 
 
 function createBoys() {
-  const resourcePath = './namelist-boy.txt';
-  const gender = Gender.BOY;
-  const data = createNames(gender);
-  writeNames(resourcePath, data);
+  const data = createNames(Gender.BOY);
+  writeNames('./namelist-boy.txt', data);
 }
 
 
 function createGirls() {
-  const resourcePath = './namelist-girl.txt';
-  const gender = Gender.GIRL;
-  const data = createNames(gender);
-  writeNames(resourcePath, data);
+  const data = createNames(Gender.GIRL);
+  writeNames('./namelist-girl.txt', data);
 }
 
 createBoys();
